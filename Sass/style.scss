@@ -1,0 +1,401 @@
+// import file to font app
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&display=swap");
+
+// import file to media cwery
+@import "_breakpoints.scss";
+
+// import create Custom-Scrollbars-&-Selection-color
+@import "_Custom-Scrollbars-&-Selection-color.scss";
+
+// import containerScreen
+@import "_containerScreen.scss";
+
+/*! start variables*/
+
+$colorNormal: #ffffff;
+$colorHeading: #48556a;
+$colorSubheading: #787887;
+$bg-button: #21092f;
+$error: #ff7978;
+$bgColor: #6448fe;
+
+/*! end variables*/
+/*! start Global Rules*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Space Grotesk", sans-serif;
+  &::after {
+    content: "";
+    background-image: url(../images/bg-main-desktop.png);
+    background-size: cover;
+    width: 33.5%;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -100;
+    transition: width 0.35s ease-in-out, height 0.35s ease-in-out;
+    @include media("<=tablet") {
+      background-image: url(../images/bg-main-mobile.png);
+      height: 400px;
+      width: 100%;
+      top: 0;
+      left: 0;
+    }
+    @include media("<=445px") {
+      height: 360px;
+    }
+  }
+}
+
+%button {
+  background: $bg-button;
+  border: none;
+  padding: 15px 20px;
+  color: $colorNormal;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 18px;
+  &:hover {
+    opacity: 0.9;
+  }
+}
+.error {
+  border: 2px solid $error !important;
+}
+.error-text {
+  display: flex;
+  justify-content: flex-end;
+  align-content: space-between;
+  font-size: 12px;
+  font-style: italic;
+  color: #ff7978;
+  margin: 10px 0px;
+  &::after {
+    font-family: "Font Awesome 6 Free";
+    content: "\21";
+    font-weight: 700;
+    padding: 0 6px;
+  }
+}
+.success {
+  border: 2px solid $bgColor !important;
+}
+.success-text {
+  display: flex;
+  justify-content: flex-end;
+  align-content: space-between;
+  font-size: 12px;
+  font-style: italic;
+  margin: 10px 0px;
+  color: $bgColor;
+  &::after {
+    font-family: "Font Awesome 6 Free";
+    content: "\f00c";
+    font-weight: 700;
+    padding: 0 6px;
+    display: none;
+  }
+}
+/*! end Global Rules*/
+/*! start code */
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  overflow: clip;
+}
+.app {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  justify-content: flex-start;
+  .image_content {
+    width: 54%;
+    // min-width: 70%;
+    padding: 32px;
+    color: $colorNormal;
+    .card_front_content {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background-image: url(../images/bg-card-front.png);
+      background-repeat: no-repeat;
+      background-size: 100%;
+      width: 100%;
+      max-width: 400px;
+      min-width: 400px;
+      height: 15.5rem;
+      border-radius: 10px;
+      position: relative;
+      transform: translate(-50px, 10px);
+      margin: 0 auto 32px 0px;
+      padding: 32px;
+      .card_number {
+        // font-size: clamp(22px, 2.5vw, 27px);
+        font-size: 22px;
+        letter-spacing: 4px;
+        margin-bottom: 25px;
+      }
+      .your {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 16px;
+        text-transform: uppercase;
+        word-spacing: 6px;
+        font-size: 14px;
+      }
+      &::after {
+        content: url(../images/card-logo.svg);
+        position: absolute;
+        top: 27px;
+        left: 27px;
+      }
+      @include media("<=tablet") {
+        transform: translate(-25%, 100%);
+        width: 400px;
+        min-width: 360px;
+        margin: 0;
+      }
+      @include media("<=445px") {
+        max-width: 320px;
+        min-width: 340px;
+        transform: translate(-22%, 100%);
+        .card_number {
+          font-size: 18px;
+          letter-spacing: 2px;
+        }
+        .your {
+          padding-bottom: 60px;
+        }
+      }
+      @include media("<=phone") {
+        max-width: 300px;
+        min-width: 302px;
+        transform: translate(-16%, 100%);
+      }
+    }
+    .card_back_content {
+      background-image: url(../images/bg-card-back.png);
+      background-repeat: no-repeat;
+      background-size: 100%;
+      width: 100%;
+      max-width: 400px;
+      min-width: 400px;
+      height: 15.5rem;
+      border-radius: 10px;
+      position: relative;
+      margin: 0 2rem 0 auto;
+      padding: 32px;
+      span {
+        position: absolute;
+        right: 60px;
+        top: 92px;
+        font-size: 22px;
+      }
+      @include media("<=992px") {
+        width: 360px;
+        min-width: 360px;
+        span {
+          top: 80px;
+        }
+      }
+      @include media("<=tablet") {
+        transform: translate(-12%, -60%);
+        z-index: -1;
+        span {
+          top: 82px;
+        }
+      }
+      @include media("<=445px") {
+        max-width: 320px;
+        min-width: 320px;
+        transform: translate(-20%, -60%);
+        span {
+          right: 40px;
+          top: 74px;
+          font-size: 20px;
+        }
+      }
+      @include media("<=phone") {
+        max-width: 280px;
+        min-width: 280px;
+        transform: translate(-12%, -48%);
+        span {
+          top: 62px;
+        }
+      }
+    }
+    @include media("<=992px") {
+      padding: 0;
+    }
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    width: 46%;
+    max-width: 80%;
+    margin-left: 10%;
+    padding: 16px;
+    font-size: 15px;
+    input {
+      padding: 14px;
+      border-radius: 7px;
+      border: 1px solid $colorSubheading;
+      line-height: 1.15;
+      &:hover {
+        border: 1px solid $bgColor;
+        cursor: pointer;
+      }
+    }
+    .first_line {
+      gap: 14px;
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+    }
+    .second_line {
+      gap: 14px;
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+    }
+    .thirt_line {
+      display: flex;
+      margin-bottom: 26px;
+      position: relative;
+      align-items: baseline;
+      align-content: center;
+      gap: 10px;
+      .exp {
+        gap: 14px;
+        display: flex;
+        flex-direction: column;
+        .date {
+          white-space: nowrap;
+          @include media("<=992px") {
+            font-size: 14px;
+          }
+        }
+        .input_exp {
+          display: flex;
+          gap: 10px;
+          text-transform: uppercase;
+          input {
+            width: 100%;
+          }
+          span {
+            display: block;
+            position: absolute;
+            top: 95px;
+          }
+        }
+      }
+      .cvc {
+        gap: 14px;
+        display: flex;
+        flex-direction: column;
+        width: 50%;
+      }
+    }
+    #btn_one {
+      font-size: 15px;
+      gap: 14px;
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      button {
+        @extend %button;
+      }
+    }
+    @include media("<=992px") {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+  .thank_you {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 10%;
+    width: 46%;
+    max-width: 80%;
+    padding: 16px;
+    font-size: 15px;
+    display: none;
+
+    img {
+      padding: 20px;
+    }
+    .text {
+      text-align: center;
+      p:first-child {
+        font-size: 28px;
+        text-transform: uppercase;
+      }
+      p:last-child {
+        opacity: 0.8;
+        font-size: 16px;
+        margin-top: 10px;
+        margin-bottom: 30px;
+      }
+    }
+    #btn_two {
+      button {
+        @extend %button;
+        padding: 15px 70px;
+      }
+    }
+    @include media("<=tablet") {
+      margin-left: initial;
+    }
+  }
+  @include media("<=tablet") {
+    flex-direction: column;
+  }
+}
+/*! start Attribution */
+.attribution {
+  position: absolute;
+  bottom: 0rem;
+  color: $colorHeading;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 20px 0;
+  text-align: center;
+  width: -webkit-fill-available;
+  a {
+    font-size: smaller;
+    text-decoration: none;
+    color: $bgColor;
+    text-transform: capitalize;
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+    &:hover::after {
+      font-family: "Font Awesome 6 Free";
+      font-weight: 600;
+      content: "\f0a9";
+      font-size: 14px;
+      padding: 0 8px;
+    }
+  }
+  @include media("<=tablet") {
+    bottom: -11rem;
+  }
+}
+/*! end Attribution */
+/*! end code */
