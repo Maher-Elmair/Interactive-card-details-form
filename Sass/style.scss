@@ -113,7 +113,8 @@ body {
   height: 100vh;
   display: flex;
   justify-content: center;
-  overflow: clip;
+  overflow-x: clip;
+  overflow-y: initial;
 }
 .app {
   display: flex;
