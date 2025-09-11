@@ -89,6 +89,7 @@ html {
 
 body {
   font-family: "Space Grotesk", sans-serif;
+  min-height: 100vh;
 }
 body::after {
   content: "";
@@ -461,9 +462,9 @@ body::after {
   width: -webkit-fill-available;
 }
 .attribution a {
+  color: #6448fe;
   font-size: smaller;
   text-decoration: none;
-  color: #6448fe;
   text-transform: capitalize;
   font-size: 12px;
   font-weight: 400;
@@ -478,7 +479,12 @@ body::after {
 }
 @media (max-width: 768px) {
   .attribution {
-    bottom: -11rem;
+    position: static;
+    line-height: 2;
+    margin: 20px;
+  }
+  .attribution a {
+    font-size: inherit;
   }
 }
 

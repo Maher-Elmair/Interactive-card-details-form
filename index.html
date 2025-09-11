@@ -1,101 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Add a Favicon to your Site -->
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="images/favicon-32x32.png"
+    />
     <!--Font Awesone Library -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+    />
     <!--Main Template Css File-->
-    <link rel="stylesheet" href="Css/style.css">
+    <link rel="stylesheet" href="Css/style.css" />
     <title>Interactive Card Details Form</title>
-</head>
+  </head>
 
-<body>
+  <body>
     <div class="main">
-        <div class="container">
-            <div class="app">
-                <div class="image_content">
-                    <div class="card_front_content">
-                        <span class="card_number" id="number_on">
-                            0000 0000 0000 0000
-                        </span>
-                        <div class="your">
-                            <span id="name_on">
-                                Jane Appleseed
-                            </span>
-                            <div>
-                                <span id="mm_on">
-                                    00
-                                </span>
-                                <b>/</b>
-                                <span id="yy_on">
-                                    00
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card_back_content">
-                        <span id="cvc_on">
-                            000
-                        </span>
-                    </div>
+      <div class="container">
+        <div class="app">
+          <div class="image_content">
+            <div class="card_front_content">
+              <span class="card_number" id="number_on">
+                0000 0000 0000 0000
+              </span>
+              <div class="your">
+                <span id="name_on"> Jane Appleseed </span>
+                <div>
+                  <span id="mm_on"> 00 </span>
+                  <b>/</b>
+                  <span id="yy_on"> 00 </span>
                 </div>
-                <form action="#" id="form">
-                    <div class="first_line">
-                        <p>Cardholder Name</p>
-                        <input type="text" placeholder="e.g. Jane Appleseed" id="cardholder_name">
-                        <span></span>
-                    </div>
-                    <div class="second_line">
-                        <p>Card Number</p>
-                        <input type="text" placeholder="e.g. 1234 5678 9123 0000" id="card_number">
-                        <span></span>
-                    </div>
-                    <div class="thirt_line">
-                        <div class="exp">
-                            <p class="date">Exp. Date (MM/YY)</p>
-                            <div class="input_exp">
-                                <input type="text" placeholder="MM" id="exp_date_mm">
-                                <input type="text" placeholder="YY" id="exp_date_yy">
-                                <span></span>
-                            </div>
-                        </div>
-                        <div class="cvc">
-                            <p>CVC</p>
-                            <input type="text" placeholder="e.g. 123" id="cvc_number">
-                            <span></span>
-                        </div>
-                    </div>
-                    <div id="btn_one">
-                        <button>Confirm</button>
-                    </div>
-                </form>
-                <div class="thank_you" id="thank_you">
-                    <img src="images/icon-complete.svg" alt="icon">
-                    <span class="text">
-                        <p>Thank you!</p>
-                        <p>We've added your card details</p>
-                    </span>
-                    <div id="btn_two">
-                        <button>Continue</button>
-                    </div>
+              </div>
+            </div>
+            <div class="card_back_content">
+              <span id="cvc_on"> 000 </span>
+            </div>
+          </div>
+          <form action="#" id="form">
+            <div class="first_line">
+              <p>Cardholder Name</p>
+              <input
+                type="text"
+                placeholder="e.g. Jane Appleseed"
+                id="cardholder_name"
+              />
+              <span></span>
+            </div>
+            <div class="second_line">
+              <p>Card Number</p>
+              <input
+                type="text"
+                placeholder="e.g. 1234 5678 9123 0000"
+                id="card_number"
+              />
+              <span></span>
+            </div>
+            <div class="thirt_line">
+              <div class="exp">
+                <p class="date">Exp. Date (MM/YY)</p>
+                <div class="input_exp">
+                  <input type="text" placeholder="MM" id="exp_date_mm" />
+                  <input type="text" placeholder="YY" id="exp_date_yy" />
+                  <span></span>
                 </div>
+              </div>
+              <div class="cvc">
+                <p>CVC</p>
+                <input type="text" placeholder="e.g. 123" id="cvc_number" />
+                <span></span>
+              </div>
             </div>
-            <!-- start Attribution -->
-            <div class="attribution">
-                Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend
-                    Mentor</a>.
-                Coded by <a href="https://maher-elmair.github.io/My_Website" target="_blank">Maher Elmair</a>.
+            <div id="btn_one">
+              <button>Confirm</button>
             </div>
-            <!-- end Attribution -->
+          </form>
+          <div class="thank_you" id="thank_you">
+            <img src="images/icon-complete.svg" alt="icon" />
+            <span class="text">
+              <p>Thank you!</p>
+              <p>We've added your card details</p>
+            </span>
+            <div id="btn_two">
+              <button>Continue</button>
+            </div>
+          </div>
+          <!-- start Attribution -->
+          <div class="attribution">
+            Challenge by
+            <a
+              href="https://www.frontendmentor.io?ref=challenge"
+              target="_blank"
+              >Frontend Mentor</a
+            >. Coded by
+            <a href="https://maher-elmair.github.io/My_Website" target="_blank"
+              >Maher Elmair</a
+            >.
+          </div>
+          <!-- end Attribution -->
         </div>
+      </div>
     </div>
     <!--Main Template Java Script File-->
     <script src="Scripts/app.js"></script>
-</body>
-
+  </body>
 </html>

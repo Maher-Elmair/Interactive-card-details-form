@@ -34,6 +34,7 @@ html {
 
 body {
   font-family: "Space Grotesk", sans-serif;
+  min-height: 100vh;
   &::after {
     content: "";
     background-image: url(../images/bg-main-desktop.png);
@@ -379,12 +380,14 @@ body {
   text-align: center;
   width: -webkit-fill-available;
   a {
+    color: $bgColor;
     font-size: smaller;
     text-decoration: none;
-    color: $bgColor;
     text-transform: capitalize;
-    font-size: 12px;
-    font-weight: 400;
+    font: {
+      size: 12px;
+      weight: 400;
+    }
     white-space: nowrap;
     &:hover::after {
       font-family: "Font Awesome 6 Free";
@@ -395,7 +398,12 @@ body {
     }
   }
   @include media("<=tablet") {
-    bottom: -11rem;
+    position: static;
+    line-height: 2;
+    margin: 20px;
+    a {
+      font-size: inherit;
+    }
   }
 }
 /*! end Attribution */
